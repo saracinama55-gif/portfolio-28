@@ -1,575 +1,510 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MeowReels — Viral Cat Clips &amp; Funny Moments</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MeowReels — Viral Cat Reels</title>
 
-  <style>
-    :root {
-      --bg: #0d0f14;
-      --surface: #161922;
-      --surface-2: #1e222e;
-      --primary: #ff3b5c;
-      --primary-hover: #ff1f45;
-      --secondary: #ff9f1c;
-      --text: #ffffff;
-      --muted: #9aa3b2;
-      --border: rgba(255, 255, 255, 0.08);
-    }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<style>
+:root {
+--bg:#0d0f14;
+--surface:#161922;
+--surface2:#1e222e;
+--primary:#ff3b5c;
+--secondary:#ff9f1c;
+--text:#fff;
+--muted:#9aa3b2;
+--border:rgba(255,255,255,.08);
+}
 
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
+* {box-sizing:border-box;margin:0;padding:0}
 
-    /* Sticky Navbar */
-    .navbar {
-      background: rgba(13, 15, 20, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
+body {
+font-family:'Plus Jakarta Sans',sans-serif;
+background:var(--bg);
+color:var(--text);
+line-height:1.5;
+}
 
-    .nav-inner {
-      max-width: 880px;
-      margin: 0 auto;
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
+.navbar {
+background:rgba(13,15,20,.95);
+border-bottom:1px solid var(--border);
+position:sticky;
+top:0;
+z-index:100;
+}
 
-    .logo {
-      font-family: 'Outfit', sans-serif;
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--text);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+.nav-inner {
+max-width:880px;
+margin:auto;
+padding:14px 18px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+}
 
-    .logo span {
-      color: var(--primary);
-    }
+.logo {
+font-family:'Outfit',sans-serif;
+font-size:1.5rem;
+font-weight:800;
+color:white;
+text-decoration:none;
+}
 
-    .nav-cta {
-      background: var(--primary);
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 0.86rem;
-      font-weight: 700;
-      padding: 9px 16px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 6px 18px rgba(255, 59, 92, 0.35);
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
+.logo span {color:var(--primary)}
 
-    .nav-cta:hover {
-      background: var(--primary-hover);
-      transform: translateY(-1px);
-    }
+.nav-cta {
+background:var(--primary);
+color:white;
+padding:9px 16px;
+border-radius:30px;
+text-decoration:none;
+font-size:.85rem;
+font-weight:700;
+}
 
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      background: #ffffff;
-      border-radius: 50%;
-      animation: pulseDot 1.2s infinite;
-    }
+.container {
+max-width:880px;
+margin:auto;
+padding:20px 18px 50px;
+}
 
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.25; }
-    }
+.pills {
+display:flex;
+gap:10px;
+overflow-x:auto;
+padding-bottom:18px;
+}
 
-    /* Main Container */
-    .container {
-      max-width: 880px;
-      margin: 0 auto;
-      padding: 20px 18px 60px;
-    }
+.pill {
+background:var(--surface);
+color:white;
+border:1px solid var(--border);
+padding:8px 16px;
+border-radius:30px;
+text-decoration:none;
+white-space:nowrap;
+font-size:.85rem;
+}
 
-    /* Category Pills */
-    .pills {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      padding-bottom: 14px;
-      margin-bottom: 18px;
-    }
+.pill.active,.pill:hover {
+background:var(--primary);
+}
 
-    .pill {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: all 0.2s ease;
-    }
+.spotlight {
+background:var(--surface);
+border:1px solid var(--border);
+border-radius:22px;
+overflow:hidden;
+margin-bottom:28px;
+}
 
-    .pill:hover, .pill.active {
-      background: var(--primary);
-      border-color: var(--primary);
-    }
+.spotlight-media {
+height:350px;
+display:block;
+position:relative;
+overflow:hidden;
+background:#000;
+}
 
-    /* Hero Spotlight Video */
-    .spotlight {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      overflow: hidden;
-      margin-bottom: 28px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-    }
+.spotlight-media img {
+width:100%;
+height:100%;
+object-fit:cover;
+opacity:.88;
+}
 
-    .spotlight-media {
-      position: relative;
-      display: block;
-      width: 100%;
-      height: 350px;
-      background: #000;
-      overflow: hidden;
-    }
+@media(max-width:560px) {
+.spotlight-media {height:230px}
+}
 
-    @media (max-width: 560px) {
-      .spotlight-media {
-        height: 230px;
-      }
-    }
+.play-btn-lg,.reel-play {
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:var(--primary);
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+}
 
-    .spotlight-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.88;
-      transition: transform 0.35s ease;
-    }
+.play-btn-lg {
+width:74px;
+height:74px;
+box-shadow:0 0 0 14px rgba(255,59,92,.25);
+}
 
-    .spotlight:hover .spotlight-media img {
-      transform: scale(1.04);
-    }
+.play-btn-lg:after,.reel-play:after {
+content:'';
+border-style:solid;
+border-width:14px 0 14px 23px;
+border-color:transparent transparent transparent white;
+margin-left:5px;
+}
 
-    .play-btn-lg {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 74px;
-      height: 74px;
-      background: var(--primary);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 0 14px rgba(255, 59, 92, 0.25);
-      transition: transform 0.2s ease;
-    }
+.badge-top {
+position:absolute;
+top:14px;
+left:14px;
+background:var(--secondary);
+color:#111;
+padding:4px 10px;
+border-radius:6px;
+font-size:.74rem;
+font-weight:800;
+}
 
-    .play-btn-lg::after {
-      content: '';
-      border-style: solid;
-      border-width: 14px 0 14px 23px;
-      border-color: transparent transparent transparent #ffffff;
-      margin-left: 5px;
-    }
+.badge-time {
+position:absolute;
+bottom:14px;
+right:14px;
+background:#000;
+padding:4px 9px;
+border-radius:6px;
+font-size:.78rem;
+}
 
-    .spotlight:hover .play-btn-lg {
-      transform: translate(-50%, -50%) scale(1.08);
-    }
+.spotlight-body {padding:22px}
 
-    .badge-top {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      background: var(--secondary);
-      color: #0d0f14;
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 6px;
-      text-transform: uppercase;
-    }
+h1,h2,h3 {font-family:'Outfit',sans-serif}
 
-    .badge-time {
-      position: absolute;
-      bottom: 14px;
-      right: 14px;
-      background: rgba(0, 0, 0, 0.82);
-      color: #fff;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 6px;
-    }
+.spotlight-body h1 {
+font-size:1.6rem;
+line-height:1.25;
+margin-bottom:10px;
+}
 
-    .spotlight-body {
-      padding: 22px;
-    }
+.meta {
+display:flex;
+flex-wrap:wrap;
+gap:14px;
+color:var(--muted);
+font-size:.85rem;
+margin-bottom:18px;
+}
 
-    .spotlight-body h1 {
-      font-family: 'Outfit', sans-serif;
-      font-size: 1.7rem;
-      line-height: 1.25;
-      margin-bottom: 8px;
-    }
+.btn-full {
+display:block;
+width:100%;
+text-align:center;
+background:linear-gradient(135deg,var(--primary),#ff6b4a);
+color:white;
+text-decoration:none;
+font-family:'Outfit',sans-serif;
+font-size:1.1rem;
+font-weight:700;
+padding:15px;
+border-radius:14px;
+}
 
-    @media (max-width: 560px) {
-      .spotlight-body h1 {
-        font-size: 1.4rem;
-      }
-    }
+.poll-card {
+background:var(--surface);
+border:1px solid var(--border);
+border-radius:20px;
+padding:22px;
+margin-bottom:28px;
+}
 
-    .meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-bottom: 18px;
-    }
+.poll-card h2 {margin-bottom:6px}
 
-    .btn-full {
-      display: block;
-      width: 100%;
-      text-align: center;
-      background: linear-gradient(135deg, var(--primary), #ff6b4a);
-      color: #ffffff;
-      text-decoration: none;
-      font-family: 'Outfit', sans-serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      padding: 15px 20px;
-      border-radius: 14px;
-      box-shadow: 0 10px 24px rgba(255, 59, 92, 0.35);
-      transition: transform 0.2s ease;
-    }
+.poll-card p {
+color:var(--muted);
+font-size:.9rem;
+margin-bottom:15px;
+}
 
-    .btn-full:hover {
-      transform: translateY(-2px);
-    }
+.poll-options {
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+}
 
-    /* Interactive Mini Poll */
-    .poll-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-      margin-bottom: 28px;
-    }
+.poll-btn {
+background:var(--surface2);
+color:white;
+border:1px solid var(--border);
+padding:14px;
+border-radius:12px;
+text-align:left;
+font-weight:700;
+cursor:pointer;
+}
 
-    .poll-card h2 {
-      font-family: 'Outfit', sans-serif;
-      font-size: 1.35rem;
-      margin-bottom: 6px;
-    }
+.poll-btn:hover {
+border-color:var(--primary);
+}
 
-    .poll-card > p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-bottom: 16px;
-    }
+.poll-result {
+display:none;
+margin-top:16px;
+}
 
-    .poll-options {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
+.poll-result.show {display:block}
 
-    @media (max-width: 540px) {
-      .poll-options {
-        grid-template-columns: 1fr;
-      }
-    }
+.section-title {
+font-size:1.4rem;
+margin-bottom:16px;
+}
 
-    .poll-btn {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 14px 16px;
-      border-radius: 12px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.94rem;
-      font-weight: 700;
-      text-align: left;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
+.reels-grid {
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:16px;
+}
 
-    .poll-btn:hover {
-      border-color: var(--primary);
-      background: rgba(255, 59, 92, 0.12);
-    }
+.reel-card {
+position:relative;
+display:block;
+height:310px;
+border-radius:18px;
+overflow:hidden;
+text-decoration:none;
+color:white;
+border:1px solid var(--border);
+background:#000;
+transition:transform .25s;
+}
 
-    .poll-result {
-      display: none;
-      margin-top: 16px;
-      padding: 16px;
-      border-radius: 14px;
-      background: rgba(255, 59, 92, 0.1);
-      border: 1px solid rgba(255, 59, 92, 0.35);
-    }
+.reel-card:hover {transform:translateY(-4px)}
 
-    .poll-result.show {
-      display: block;
-    }
+.reel-card img {
+width:100%;
+height:100%;
+object-fit:cover;
+opacity:.85;
+}
 
-    .poll-result p {
-      font-size: 0.94rem;
-      margin-bottom: 12px;
-      color: #ffdce2;
-    }
+.reel-overlay {
+position:absolute;
+inset:0;
+background:linear-gradient(to top,rgba(0,0,0,.9),transparent 75%);
+padding:16px;
+display:flex;
+flex-direction:column;
+justify-content:flex-end;
+}
 
-    /* Reels Grid (Vertical Style Cards) */
-    .section-title {
-      font-family: 'Outfit', sans-serif;
-      font-size: 1.4rem;
-      margin-bottom: 16px;
-    }
+.reel-play {
+width:48px;
+height:48px;
+}
 
-    .reels-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
+.reel-play:after {
+border-width:9px 0 9px 15px;
+}
 
-    @media (max-width: 720px) {
-      .reels-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
+.reel-views {
+color:var(--secondary);
+font-size:.8rem;
+font-weight:700;
+}
 
-    @media (max-width: 440px) {
-      .reels-grid {
-        grid-template-columns: 1fr;
-      }
-    }
+footer {
+text-align:center;
+color:var(--muted);
+font-size:.84rem;
+padding:32px 18px;
+}
 
-    .reel-card {
-      position: relative;
-      display: block;
-      height: 310px;
-      border-radius: 18px;
-      overflow: hidden;
-      text-decoration: none;
-      color: #ffffff;
-      border: 1px solid var(--border);
-      background: #000;
-      transition: transform 0.25s ease;
-    }
+@media(max-width:720px) {
+.reels-grid {grid-template-columns:repeat(2,1fr)}
+}
 
-    .reel-card:hover {
-      transform: translateY(-4px);
-    }
-
-    .reel-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.85;
-      transition: transform 0.35s ease;
-    }
-
-    .reel-card:hover img {
-      transform: scale(1.05);
-    }
-
-    .reel-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(0,0,0,0.9) 10%, rgba(0,0,0,0.15) 60%, transparent 100%);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-    }
-
-    .reel-play {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 48px;
-      height: 48px;
-      background: rgba(255, 59, 92, 0.92);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .reel-play::after {
-      content: '';
-      border-style: solid;
-      border-width: 9px 0 9px 15px;
-      border-color: transparent transparent transparent #fff;
-      margin-left: 3px;
-    }
-
-    .reel-overlay h3 {
-      font-family: 'Outfit', sans-serif;
-      font-size: 1.05rem;
-      line-height: 1.3;
-      margin-bottom: 6px;
-    }
-
-    .reel-views {
-      font-size: 0.78rem;
-      color: var(--secondary);
-      font-weight: 700;
-    }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.84rem;
-      padding: 32px 18px 14px;
-    }
-  </style>
+@media(max-width:440px) {
+.reels-grid {grid-template-columns:1fr}
+.poll-options {grid-template-columns:1fr}
+}
+</style>
 </head>
+
 <body>
 
-  <!-- Header -->
-  <header class="navbar">
-    <div class="nav-inner">
-      <a class="logo" href="https://uplcm.com/4/12374934" rel="nofollow noopener">
-        ?? Meow<span>Reels</span>
-      </a>
-      <a class="nav-cta" href="https://uplcm.com/4/12374934" rel="nofollow noopener">
-        <span class="live-dot"></span> Watch Viral Clips
-      </a>
-    </div>
-  </header>
+<header class="navbar">
+<div class="nav-inner">
+<a class="logo" href="#home">🐱 Meow<span>Reels</span></a>
+<a class="nav-cta" href="#reels">🔴 Watch Viral Clips</a>
+</div>
+</header>
 
-  <main class="container">
+<main class="container" id="home">
 
-    <!-- Category Pills -->
-    <div class="pills">
-      <a class="pill active" href="https://uplcm.com/4/12374934" rel="nofollow noopener">?? Trending</a>
-      <a class="pill" href="https://uplcm.com/4/12374934" rel="nofollow noopener">?? Funny Fails</a>
-      <a class="pill" href="https://uplcm.com/4/12374934" rel="nofollow noopener">?? Cute Kittens</a>
-      <a class="pill" href="https://uplcm.com/4/12374934" rel="nofollow noopener">?? Hidden Cam</a>
-    </div>
+<div class="pills">
+<a class="pill active" href="#reels">🔥 Trending</a>
+<a class="pill" href="#reels">😂 Funny Fails</a>
+<a class="pill" href="#reels">🐱 Cute Kittens</a>
+<a class="pill" href="#reels">🎬 Reels</a>
+</div>
 
-    <!-- Main Spotlight Video -->
-    <section class="spotlight">
-      <a class="spotlight-media" href="https://uplcm.com/4/12374934" rel="nofollow noopener">
-        <span class="badge-top">Most Watched</span>
-        <img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=950&q=80" alt="Funny Cat Looking at Camera" />
-        <div class="play-btn-lg"></div>
-        <span class="badge-time">04:12</span>
-      </a>
-      <div class="spotlight-body">
-        <h1>Owner Left A Camera On — This Cat&#39;s Secret Routine Is Hilarious!</h1>
-        <div class="meta">
-          <span>??? 2.3M Views</span>
-          <span>?? 118K Likes</span>
-          <span>?? 3.4K Comments</span>
-        </div>
-        <a class="btn-full" href="https://uplcm.com/4/12374934" rel="nofollow noopener">
-          ? Play Full Video Now
-        </a>
-      </div>
-    </section>
+<section class="spotlight">
 
-    <!-- Interactive Poll -->
-    <section class="poll-card">
-      <h2>?? Quick Cat Lover Poll</h2>
-      <p>Which funny cat moment do you want to watch right now?</p>
+<a class="spotlight-media ad-reel-link"
+href="https://www.instagram.com/share/_qduOFn9J"
+target="_blank"
+rel="noopener noreferrer">
 
-      <div class="poll-options">
-        <button class="poll-btn" type="button" onclick="unlockClip('Cats vs Cucumbers Reactions')">
-          ?? Cats vs Cucumbers Reactions
-        </button>
-        <button class="poll-btn" type="button" onclick="unlockClip('Tiny Kittens Falling Asleep')">
-          ?? Tiny Kittens Falling Asleep
-        </button>
-        <button class="poll-btn" type="button" onclick="unlockClip('Cats Stealing Food Caught on Cam')">
-          ?? Cats Stealing Food Caught on Cam
-        </button>
-        <button class="poll-btn" type="button" onclick="unlockClip('3 AM Crazy Zoomies Compilation')">
-          ? 3 AM Crazy Zoomies Compilation
-        </button>
-      </div>
+<span class="badge-top">Most Watched</span>
 
-      <div class="poll-result" id="pollResult">
-        <p id="pollText">Your playlist is ready! Tap below to watch now.</p>
-        <a class="btn-full" href="https://uplcm.com/4/12374934" rel="nofollow noopener">
-          Watch Selected Playlist ?
-        </a>
-      </div>
-    </section>
+<img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=950&q=80"
+alt="Funny Cat">
 
-    <!-- Vertical Reels Grid -->
-    <h2 class="section-title">?? Trending Cat Reels</h2>
-    <div class="reels-grid">
+<div class="play-btn-lg"></div>
+<span class="badge-time">04:12</span>
+</a>
 
-      <a class="reel-card" href="https://uplcm.com/4/12374934" rel="nofollow noopener">
-        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&q=80" alt="Orange Cat" />
-        <div class="reel-play"></div>
-        <div class="reel-overlay">
-          <h3>When Dinner Is 1 Minute Late</h3>
-          <span class="reel-views">? 1.4M Views</span>
-        </div>
-      </a>
+<div class="spotlight-body">
+<h1>Owner Left A Camera On — This Cat's Secret Routine Is Hilarious!</h1>
 
-      <a class="reel-card" href="https://uplcm.com/4/12374934" rel="nofollow noopener">
-        <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=600&q=80" alt="Cute Kitten" />
-        <div class="reel-play"></div>
-        <div class="reel-overlay">
-          <h3>Kitten Sees Snow For The First Time</h3>
-          <span class="reel-views">? 980K Views</span>
-        </div>
-      </a>
+<div class="meta">
+<span>👁 2.3M Views</span>
+<span>❤️ 118K Likes</span>
+<span>💬 3.4K Comments</span>
+</div>
 
-      <a class="reel-card" href="https://uplcm.com/4/12374934" rel="nofollow noopener">
-        <img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=600&q=80" alt="Shocked Cat" />
-        <div class="reel-play"></div>
-        <div class="reel-overlay">
-          <h3>Funniest Cat Jumps Gone Wrong</h3>
-          <span class="reel-views">? 3.1M Views</span>
-        </div>
-      </a>
+<a class="btn-full ad-reel-link"
+href="https://www.instagram.com/share/_qduOFn9J"
+target="_blank"
+rel="noopener noreferrer">
+▶ Play Full Video Now
+</a>
+</div>
 
-    </div>
+</section>
 
-  </main>
+<section class="poll-card">
+<h2>🐱 Quick Cat Lover Poll</h2>
+<p>Which funny cat moment do you want to watch right now?</p>
 
-  <footer>
-    <p>&copy; 2026 MeowReels &bull; Daily Cat Clips &amp; Entertainment</p>
-  </footer>
+<div class="poll-options">
+<button class="poll-btn" onclick="unlockClip('Cats vs Cucumbers Reactions')">
+🥒 Cats vs Cucumbers Reactions
+</button>
 
-  <script>
-    function unlockClip(topic) {
-      var box = document.getElementById('pollResult');
-      var text = document.getElementById('pollText');
-      text.textContent = 'Unlocked: "' + topic + '" — Tap below to start watching!';
-      box.classList.add('show');
-    }
-  </script>
+<button class="poll-btn" onclick="unlockClip('Tiny Kittens Falling Asleep')">
+😻 Tiny Kittens Falling Asleep
+</button>
+
+<button class="poll-btn" onclick="unlockClip('Cats Stealing Food Caught on Cam')">
+🍗 Cats Stealing Food Caught on Cam
+</button>
+
+<button class="poll-btn" onclick="unlockClip('3 AM Crazy Zoomies Compilation')">
+😂 3 AM Crazy Zoomies Compilation
+</button>
+</div>
+
+<div class="poll-result" id="pollResult">
+<p id="pollText">Your playlist is ready!</p>
+
+<a class="btn-full ad-reel-link"
+href="https://www.instagram.com/share/_qduOFn9J"
+target="_blank"
+rel="noopener noreferrer">
+▶ Watch Selected Reel
+</a>
+</div>
+</section>
+
+<h2 class="section-title" id="reels">🔥 Trending Cat Reels</h2>
+
+<div class="reels-grid">
+
+<a class="reel-card ad-reel-link"
+href="https://www.instagram.com/share/_qduOFn9J"
+target="_blank"
+rel="noopener noreferrer">
+
+<img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&q=80"
+alt="Orange Cat">
+
+<div class="reel-play"></div>
+
+<div class="reel-overlay">
+<h3>When Dinner Is 1 Minute Late</h3>
+<span class="reel-views">👁 1.4M Views</span>
+</div>
+</a>
+
+<a class="reel-card ad-reel-link"
+href="https://www.instagram.com/share/_qduOFn9J"
+target="_blank"
+rel="noopener noreferrer">
+
+<img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=600&q=80"
+alt="Cute Kitten">
+
+<div class="reel-play"></div>
+
+<div class="reel-overlay">
+<h3>Kitten Sees Snow For The First Time</h3>
+<span class="reel-views">👁 980K Views</span>
+</div>
+</a>
+
+<a class="reel-card ad-reel-link"
+href="https://www.instagram.com/share/_qduOFn9J"
+target="_blank"
+rel="noopener noreferrer">
+
+<img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=600&q=80"
+alt="Shocked Cat">
+
+<div class="reel-play"></div>
+
+<div class="reel-overlay">
+<h3>Funniest Cat Jumps Gone Wrong</h3>
+<span class="reel-views">👁 3.1M Views</span>
+</div>
+</a>
+
+</div>
+
+</main>
+
+<footer>
+<p>&copy; 2026 MeowReels • Daily Cat Clips & Entertainment</p>
+</footer>
+
+<script>
+
+// YOUR MONETAG DIRECT LINK
+const MONETAG_LINK = "https://uplcm.com/4/12374934";
+
+// Instagram Reel link
+const INSTAGRAM_LINK = "https://www.instagram.com/share/_qduOFn9J";
+
+// Open Monetag when a reel is clicked.
+// The Instagram destination opens through the anchor itself.
+document.querySelectorAll(".ad-reel-link").forEach(function(link) {
+
+link.addEventListener("click", function(event) {
+
+const adWindow = window.open(
+MONETAG_LINK,
+"_blank",
+"noopener,noreferrer"
+);
+
+// Instagram link remains the anchor destination.
+// Some browsers may block additional tabs.
+});
+
+});
+
+function unlockClip(topic) {
+const box = document.getElementById("pollResult");
+const text = document.getElementById("pollText");
+
+text.textContent = 'Selected: "' + topic + '" — Tap below to watch!';
+box.classList.add("show");
+}
+
+</script>
 
 </body>
 </html>
