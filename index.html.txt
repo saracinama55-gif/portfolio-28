@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhiskerHub — Viral Cat Videos &amp; Funny Moments</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #fff8f3;
+      --surface: #ffffff;
+      --ink: #1f242d;
+      --muted: #5c6573;
+      --accent: #ff5a5f;
+      --accent-dark: #e04449;
+      --warm: #ff9f1c;
+      --border: #f0e2d6;
+      --shadow: 0 12px 28px rgba(31, 36, 45, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-badge {
+      background: #fff0f0;
+      color: var(--accent);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .top-btn {
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .top-btn:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Layout */
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px 18px 56px;
+    }
+
+    /* Featured Hero Video Card */
+    .featured-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+
+    .featured-media {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 320px;
+      background: #000;
+      overflow: hidden;
+    }
+
+    @media (max-width: 560px) {
+      .featured-media {
+        height: 220px;
+      }
+    }
+
+    .featured-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.9;
+      transition: transform 0.35s ease;
+    }
+
+    .featured-box:hover .featured-media img {
+      transform: scale(1.04);
+    }
+
+    .play-circle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 72px;
+      height: 72px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 12px rgba(255, 90, 95, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .play-circle::after {
+      content: '';
+      border-style: solid;
+      border-width: 13px 0 13px 22px;
+      border-color: transparent transparent transparent #ffffff;
+      margin-left: 5px;
+    }
+
+    .featured-box:hover .play-circle {
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    .pill-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: var(--warm);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .time-tag {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      background: rgba(15, 18, 25, 0.8);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+
+    .featured-content {
+      padding: 22px;
+    }
+
+    .featured-content h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.75rem;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .featured-content p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 16px;
+    }
+
+    .cta-primary {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: linear-gradient(135deg, var(--accent), var(--warm));
+      color: #ffffff;
+      text-decoration: none;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      padding: 15px 20px;
+      border-radius: 14px;
+      box-shadow: 0 10px 20px rgba(255, 90, 95, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .cta-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Interactive Mood Picker */
+    .mood-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+
+    .mood-section h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+
+    .mood-section > p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 16px;
+    }
+
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 540px) {
+      .mood-grid {
+        grid-template-columns: 1fr;
+      }
+      .featured-content h1 {
+        font-size: 1.45rem;
+      }
+    }
+
+    .mood-btn {
+      background: #fffaf6;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+
+    .mood-btn:hover {
+      border-color: var(--accent);
+      background: #fff2f2;
+      transform: translateY(-2px);
+    }
+
+    .result-box {
+      display: none;
+      background: #fff7f7;
+      border: 1.5px solid #ffd4d6;
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 16px;
+    }
+
+    .result-box.active {
+      display: block;
+    }
+
+    .result-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .result-copy {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    /* Cards Grid */
+    .section-header {
+      margin-bottom: 16px;
+    }
+
+    .section-header h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.45rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 620px) {
+      .cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 6px 18px rgba(31, 36, 45, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .card-thumb {
+      position: relative;
+      height: 190px;
+      background: #000;
+    }
+
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .mini-play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      background: rgba(255, 90, 95, 0.92);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mini-play::after {
+      content: '';
+      border-style: solid;
+      border-width: 8px 0 8px 14px;
+      border-color: transparent transparent transparent #fff;
+      margin-left: 3px;
+    }
+
+    .card-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .card h3 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .card-link {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 28px 18px 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://uplcm.com/4/12374934" rel="nofollow noopener">
+        <span>?? WhiskerHub</span>
+        <span class="brand-badge">Viral Cats</span>
+      </a>
+      <a class="top-btn" href="https://uplcm.com/4/12374934" rel="nofollow noopener">
+        Watch Clips ?
+      </a>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <!-- Featured Video Card -->
+    <section class="featured-box">
+      <a class="featured-media" href="https://uplcm.com/4/12374934" rel="nofollow noopener">
+        <span class="pill-tag">?? Trending Today</span>
+        <img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=900&q=80" alt="Funny Cat Reaction" />
+        <div class="play-circle"></div>
+        <span class="time-tag">03:45</span>
+      </a>
+      <div class="featured-content">
+        <h1>Hidden Camera Caught What This Cat Does When Nobody Is Home!</h1>
+        <p>1.8M Views • Tap below to watch the full funny cat reaction clip right now.</p>
+        <a class="cta-primary" href="https://uplcm.com/4/12374934" rel="nofollow noopener">
+          ? Play Full Video Now
+        </a>
+      </div>
+    </section>
+
+    <!-- Interactive Mood Selector -->
+    <section class="mood-section">
+      <h2>?? Pick Your Cat's Vibe Today</h2>
+      <p>Select a mood below to unlock a matching funny cat clip.</p>
+
+      <div class="mood-grid">
+        <button class="mood-btn" type="button" onclick="selectMood('3 AM Chaos & Zoomies')">
+          ? 3 AM Chaos &amp; Zoomies
+        </button>
+        <button class="mood-btn" type="button" onclick="selectMood('Sleepy Loaf Mode')">
+          ?? Sleepy Loaf Mode
+        </button>
+        <button class="mood-btn" type="button" onclick="selectMood('Dramatic Treat Beggar')">
+          ?? Dramatic Treat Beggar
+        </button>
+        <button class="mood-btn" type="button" onclick="selectMood('Secretly Affectionate')">
+          ?? Secretly Affectionate
+        </button>
+      </div>
+
+      <div class="result-box" id="moodResult">
+        <div class="result-title" id="moodTitle">Match Ready!</div>
+        <p class="result-copy" id="moodCopy">Your cat match is ready. Tap below to open the clip.</p>
+        <a class="cta-primary" href="https://uplcm.com/4/12374934" rel="nofollow noopener">
+          Open Matched Cat Clip ?
+        </a>
+      </div>
+    </section>
+
+    <!-- More Clips Grid -->
+    <div class="section-header">
+      <h2>?? More Funny &amp; Cute Cat Clips</h2>
+    </div>
+
+    <div class="cards">
+      <a class="card" href="https://uplcm.com/4/12374934" rel="nofollow noopener">
+        <div class="card-thumb">
+          <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=80" alt="Ginger Cat" />
+          <div class="mini-play"></div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-tag">Cat Behavior</div>
+            <h3>7 Subtle Signs Your Cat Trusts You Completely</h3>
+            <p>Slow blinks and quiet habits cats save only for their favorite human.</p>
+          </div>
+          <span class="card-link">Watch &amp; Read ?</span>
+        </div>
+      </a>
+
+      <a class="card" href="https://uplcm.com/4/12374934" rel="nofollow noopener">
+        <div class="card-thumb">
+          <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=800&q=80" alt="Cute Kitten" />
+          <div class="mini-play"></div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-tag">Cute Kittens</div>
+            <h3>Tiny Kitten Meets A Butterfly For The Very First Time</h3>
+            <p>Watch this adorable kitten's priceless reaction in the backyard.</p>
+          </div>
+          <span class="card-link">Play Clip ?</span>
+        </div>
+      </a>
+
+      <a class="card" href="https://uplcm.com/4/12374934" rel="nofollow noopener">
+        <div class="card-thumb">
+          <img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=800&q=80" alt="Surprised Cat" />
+          <div class="mini-play"></div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-tag">Funny Fails</div>
+            <h3>Cats Caught Red-Handed When Dinner Is 2 Minutes Late</h3>
+            <p>Hilarious reactions from dramatic cats demanding their dinner.</p>
+          </div>
+          <span class="card-link">Play Clip ?</span>
+        </div>
+      </a>
+
+      <a class="card" href="https://uplcm.com/4/12374934" rel="nofollow noopener">
+        <div class="card-thumb">
+          <img src="https://images.unsplash.com/photo-1526336024174-e58f5cdd8e13?auto=format&fit=crop&w=800&q=80" alt="Playful Cat" />
+          <div class="mini-play"></div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-tag">Compilation</div>
+            <h3>Try Not To Laugh: Best Cat Jumps Gone Wrong</h3>
+            <p>Non-stop funny cat moments caught on home cameras.</p>
+          </div>
+          <span class="card-link">Watch Full Clip ?</span>
+        </div>
+      </a>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 WhiskerHub &bull; Daily Cat Entertainment</p>
+  </footer>
+
+  <script>
+    function selectMood(moodName) {
+      var box = document.getElementById('moodResult');
+      var title = document.getElementById('moodTitle');
+      var copy = document.getElementById('moodCopy');
+      title.textContent = 'Vibe Matched: ' + moodName;
+      copy.textContent = 'Tap the button below to watch today\'s featured cat clip for ' + moodName + '.';
+      box.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
