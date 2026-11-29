@@ -4,9 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MeowReels — Viral Cat Reels</title>
+<meta name="monetag" content="a177e2c73708b5f7cde0eb4c51137e83">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root {
@@ -19,312 +21,68 @@
 --muted:#9aa3b2;
 --border:rgba(255,255,255,.08);
 }
-
-* {box-sizing:border-box;margin:0;padding:0}
-
-body {
-font-family:'Plus Jakarta Sans',sans-serif;
-background:var(--bg);
-color:var(--text);
-line-height:1.5;
-}
-
-.navbar {
-background:rgba(13,15,20,.95);
-border-bottom:1px solid var(--border);
-position:sticky;
-top:0;
-z-index:100;
-}
-
-.nav-inner {
-max-width:880px;
-margin:auto;
-padding:14px 18px;
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:12px;
-}
-
-.logo {
-font-family:'Outfit',sans-serif;
-font-size:1.5rem;
-font-weight:800;
-color:white;
-text-decoration:none;
-}
-
-.logo span {color:var(--primary)}
-
-.nav-cta {
-background:var(--primary);
-color:white;
-padding:9px 16px;
-border-radius:30px;
-text-decoration:none;
-font-size:.85rem;
-font-weight:700;
-}
-
-.container {
-max-width:880px;
-margin:auto;
-padding:20px 18px 50px;
-}
-
-.pills {
-display:flex;
-gap:10px;
-overflow-x:auto;
-padding-bottom:18px;
-}
-
-.pill {
-background:var(--surface);
-color:white;
-border:1px solid var(--border);
-padding:8px 16px;
-border-radius:30px;
-text-decoration:none;
-white-space:nowrap;
-font-size:.85rem;
-}
-
-.pill.active,.pill:hover {
-background:var(--primary);
-}
-
-.spotlight {
-background:var(--surface);
-border:1px solid var(--border);
-border-radius:22px;
-overflow:hidden;
-margin-bottom:28px;
-}
-
-.spotlight-media {
-height:350px;
-display:block;
-position:relative;
-overflow:hidden;
-background:#000;
-}
-
-.spotlight-media img {
-width:100%;
-height:100%;
-object-fit:cover;
-opacity:.88;
-}
-
-@media(max-width:560px) {
-.spotlight-media {height:230px}
-}
-
-.play-btn-lg,.reel-play {
-position:absolute;
-top:50%;
-left:50%;
-transform:translate(-50%,-50%);
-background:var(--primary);
-border-radius:50%;
-display:flex;
-align-items:center;
-justify-content:center;
-}
-
-.play-btn-lg {
-width:74px;
-height:74px;
-box-shadow:0 0 0 14px rgba(255,59,92,.25);
-}
-
-.play-btn-lg:after,.reel-play:after {
-content:'';
-border-style:solid;
-border-width:14px 0 14px 23px;
-border-color:transparent transparent transparent white;
-margin-left:5px;
-}
-
-.badge-top {
-position:absolute;
-top:14px;
-left:14px;
-background:var(--secondary);
-color:#111;
-padding:4px 10px;
-border-radius:6px;
-font-size:.74rem;
-font-weight:800;
-}
-
-.badge-time {
-position:absolute;
-bottom:14px;
-right:14px;
-background:#000;
-padding:4px 9px;
-border-radius:6px;
-font-size:.78rem;
-}
-
-.spotlight-body {padding:22px}
-
-h1,h2,h3 {font-family:'Outfit',sans-serif}
-
-.spotlight-body h1 {
-font-size:1.6rem;
-line-height:1.25;
-margin-bottom:10px;
-}
-
-.meta {
-display:flex;
-flex-wrap:wrap;
-gap:14px;
-color:var(--muted);
-font-size:.85rem;
-margin-bottom:18px;
-}
-
-.btn-full {
-display:block;
-width:100%;
-text-align:center;
-background:linear-gradient(135deg,var(--primary),#ff6b4a);
-color:white;
-text-decoration:none;
-font-family:'Outfit',sans-serif;
-font-size:1.1rem;
-font-weight:700;
-padding:15px;
-border-radius:14px;
-}
-
-.poll-card {
-background:var(--surface);
-border:1px solid var(--border);
-border-radius:20px;
-padding:22px;
-margin-bottom:28px;
-}
-
-.poll-card h2 {margin-bottom:6px}
-
-.poll-card p {
-color:var(--muted);
-font-size:.9rem;
-margin-bottom:15px;
-}
-
-.poll-options {
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:12px;
-}
-
-.poll-btn {
-background:var(--surface2);
-color:white;
-border:1px solid var(--border);
-padding:14px;
-border-radius:12px;
-text-align:left;
-font-weight:700;
-cursor:pointer;
-}
-
-.poll-btn:hover {
-border-color:var(--primary);
-}
-
-.poll-result {
-display:none;
-margin-top:16px;
-}
-
-.poll-result.show {display:block}
-
-.section-title {
-font-size:1.4rem;
-margin-bottom:16px;
-}
-
-.reels-grid {
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:16px;
-}
-
-.reel-card {
-position:relative;
-display:block;
-height:310px;
-border-radius:18px;
-overflow:hidden;
-text-decoration:none;
-color:white;
-border:1px solid var(--border);
-background:#000;
-transition:transform .25s;
-}
-
-.reel-card:hover {transform:translateY(-4px)}
-
-.reel-card img {
-width:100%;
-height:100%;
-object-fit:cover;
-opacity:.85;
-}
-
-.reel-overlay {
-position:absolute;
-inset:0;
-background:linear-gradient(to top,rgba(0,0,0,.9),transparent 75%);
-padding:16px;
-display:flex;
-flex-direction:column;
-justify-content:flex-end;
-}
-
-.reel-play {
-width:48px;
-height:48px;
-}
-
-.reel-play:after {
-border-width:9px 0 9px 15px;
-}
-
-.reel-views {
-color:var(--secondary);
-font-size:.8rem;
-font-weight:700;
-}
-
-footer {
-text-align:center;
-color:var(--muted);
-font-size:.84rem;
-padding:32px 18px;
-}
-
-@media(max-width:720px) {
-.reels-grid {grid-template-columns:repeat(2,1fr)}
-}
-
-@media(max-width:440px) {
-.reels-grid {grid-template-columns:1fr}
-.poll-options {grid-template-columns:1fr}
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+.navbar{background:rgba(13,15,20,.95);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.nav-inner{max-width:880px;margin:auto;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-family:'Outfit',sans-serif;font-size:1.5rem;font-weight:800;color:white;text-decoration:none}
+.logo span{color:var(--primary)}
+.nav-cta{background:var(--primary);color:white;padding:9px 16px;border-radius:30px;text-decoration:none;font-size:.85rem;font-weight:700}
+.container{max-width:880px;margin:auto;padding:20px 18px 50px}
+.pills{display:flex;gap:10px;overflow-x:auto;padding-bottom:18px}
+.pill{background:var(--surface);color:white;border:1px solid var(--border);padding:8px 16px;border-radius:30px;text-decoration:none;white-space:nowrap;font-size:.85rem}
+.pill.active,.pill:hover{background:var(--primary)}
+.spotlight{background:var(--surface);border:1px solid var(--border);border-radius:22px;overflow:hidden;margin-bottom:28px}
+.spotlight-media{height:350px;display:block;position:relative;overflow:hidden;background:#000}
+.spotlight-media img{width:100%;height:100%;object-fit:cover;opacity:.88}
+@media(max-width:560px){.spotlight-media{height:230px}}
+.play-btn-lg,.reel-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.play-btn-lg{width:74px;height:74px;box-shadow:0 0 0 14px rgba(255,59,92,.25)}
+.play-btn-lg:after,.reel-play:after{content:'';border-style:solid;border-width:14px 0 14px 23px;border-color:transparent transparent transparent white;margin-left:5px}
+.badge-top{position:absolute;top:14px;left:14px;background:var(--secondary);color:#111;padding:4px 10px;border-radius:6px;font-size:.74rem;font-weight:800}
+.badge-time{position:absolute;bottom:14px;right:14px;background:#000;padding:4px 9px;border-radius:6px;font-size:.78rem}
+.spotlight-body{padding:22px}
+h1,h2,h3{font-family:'Outfit',sans-serif}
+.spotlight-body h1{font-size:1.6rem;line-height:1.25;margin-bottom:10px}
+.meta{display:flex;flex-wrap:wrap;gap:14px;color:var(--muted);font-size:.85rem;margin-bottom:18px}
+.btn-full{display:block;width:100%;text-align:center;background:linear-gradient(135deg,var(--primary),#ff6b4a);color:white;text-decoration:none;font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:700;padding:15px;border-radius:14px;border:0;cursor:pointer}
+.poll-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:22px;margin-bottom:28px}
+.poll-card h2{margin-bottom:6px}
+.poll-card p{color:var(--muted);font-size:.9rem;margin-bottom:15px}
+.poll-options{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.poll-btn{background:var(--surface2);color:white;border:1px solid var(--border);padding:14px;border-radius:12px;text-align:left;font-weight:700;cursor:pointer}
+.poll-btn:hover{border-color:var(--primary)}
+.poll-result{display:none;margin-top:16px}
+.poll-result.show{display:block}
+.section-title{font-size:1.4rem;margin-bottom:16px}
+.reels-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.reel-card{position:relative;display:block;height:310px;border-radius:18px;overflow:hidden;text-decoration:none;color:white;border:1px solid var(--border);background:#000;transition:transform .25s}
+.reel-card:hover{transform:translateY(-4px)}
+.reel-card img{width:100%;height:100%;object-fit:cover;opacity:.85}
+.reel-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.9),transparent 75%);padding:16px;display:flex;flex-direction:column;justify-content:flex-end}
+.reel-play{width:48px;height:48px}
+.reel-play:after{border-width:9px 0 9px 15px}
+.reel-views{color:var(--secondary);font-size:.8rem;font-weight:700}
+footer{text-align:center;color:var(--muted);font-size:.84rem;padding:32px 18px}
+.upload-section{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:22px;margin:28px 0}
+.upload-section h2{margin-bottom:8px}
+.upload-section p{color:var(--muted);font-size:.9rem;margin-bottom:12px}
+.upload-section input{width:100%;padding:13px;margin:8px 0;background:var(--surface2);border:1px solid var(--border);border-radius:10px;color:white}
+.upload-section button{background:var(--primary);color:white;border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer;margin:6px 5px 6px 0}
+.upload-section button:disabled{opacity:.5;cursor:not-allowed}
+.status-message{overflow-wrap:anywhere;color:var(--secondary)!important;margin-top:12px}
+.upload-video-card{background:var(--surface2);padding:14px;border-radius:14px;margin:14px 0}
+.upload-video-card video{width:100%;max-height:500px;border-radius:10px;background:#000;margin:8px 0}
+.upload-video-card h3{margin-bottom:6px}
+.owner-actions{display:flex;gap:8px;flex-wrap:wrap}
+.owner-actions .approve{background:#159957}
+.owner-actions .reject{background:#c7354d}
+@media(max-width:720px){.reels-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:440px){.reels-grid{grid-template-columns:1fr}.poll-options{grid-template-columns:1fr}}
 </style>
 </head>
 
 <body>
-
 <header class="navbar">
 <div class="nav-inner">
 <a class="logo" href="#home">🐱 Meow<span>Reels</span></a>
@@ -338,131 +96,109 @@ padding:32px 18px;
 <a class="pill active" href="#reels">🔥 Trending</a>
 <a class="pill" href="#reels">😂 Funny Fails</a>
 <a class="pill" href="#reels">🐱 Cute Kittens</a>
-<a class="pill" href="#reels">🎬 Reels</a>
+<a class="pill" href="#upload">📤 Upload Video</a>
 </div>
 
 <section class="spotlight">
-
-<a class="spotlight-media ad-reel-link"
-href="https://www.instagram.com/share/_qduOFn9J"
-target="_blank"
-rel="noopener noreferrer">
-
+<a class="spotlight-media ad-reel-link" href="https://www.instagram.com/share/_qduOFn9J" target="_blank" rel="noopener noreferrer">
 <span class="badge-top">Most Watched</span>
-
-<img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=950&q=80"
-alt="Funny Cat">
-
+<img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=950&q=80" alt="Funny Cat">
 <div class="play-btn-lg"></div>
 <span class="badge-time">04:12</span>
 </a>
-
 <div class="spotlight-body">
 <h1>Owner Left A Camera On — This Cat's Secret Routine Is Hilarious!</h1>
-
 <div class="meta">
-<span>👁 2.3M Views</span>
-<span>❤️ 118K Likes</span>
-<span>💬 3.4K Comments</span>
+<span>👁 2.3M Views</span><span>❤️ 118K Likes</span><span>💬 3.4K Comments</span>
 </div>
-
-<a class="btn-full ad-reel-link"
-href="https://www.instagram.com/share/_qduOFn9J"
-target="_blank"
-rel="noopener noreferrer">
-▶ Play Full Video Now
-</a>
+<a class="btn-full ad-reel-link" href="https://www.instagram.com/share/_qduOFn9J" target="_blank" rel="noopener noreferrer">▶ Play Full Video Now</a>
 </div>
-
 </section>
 
 <section class="poll-card">
 <h2>🐱 Quick Cat Lover Poll</h2>
 <p>Which funny cat moment do you want to watch right now?</p>
-
 <div class="poll-options">
-<button class="poll-btn" onclick="unlockClip('Cats vs Cucumbers Reactions')">
-🥒 Cats vs Cucumbers Reactions
-</button>
-
-<button class="poll-btn" onclick="unlockClip('Tiny Kittens Falling Asleep')">
-😻 Tiny Kittens Falling Asleep
-</button>
-
-<button class="poll-btn" onclick="unlockClip('Cats Stealing Food Caught on Cam')">
-🍗 Cats Stealing Food Caught on Cam
-</button>
-
-<button class="poll-btn" onclick="unlockClip('3 AM Crazy Zoomies Compilation')">
-😂 3 AM Crazy Zoomies Compilation
-</button>
+<button class="poll-btn" onclick="unlockClip('Cats vs Cucumbers Reactions')">🥒 Cats vs Cucumbers Reactions</button>
+<button class="poll-btn" onclick="unlockClip('Tiny Kittens Falling Asleep')">😻 Tiny Kittens Falling Asleep</button>
+<button class="poll-btn" onclick="unlockClip('Cats Stealing Food Caught on Cam')">🍗 Cats Stealing Food Caught on Cam</button>
+<button class="poll-btn" onclick="unlockClip('3 AM Crazy Zoomies Compilation')">😂 3 AM Crazy Zoomies Compilation</button>
 </div>
-
 <div class="poll-result" id="pollResult">
 <p id="pollText">Your playlist is ready!</p>
-
-<a class="btn-full ad-reel-link"
-href="https://www.instagram.com/share/_qduOFn9J"
-target="_blank"
-rel="noopener noreferrer">
-▶ Watch Selected Reel
-</a>
+<a class="btn-full ad-reel-link" href="https://www.instagram.com/share/_qduOFn9J" target="_blank" rel="noopener noreferrer">▶ Watch Selected Reel</a>
 </div>
 </section>
 
 <h2 class="section-title" id="reels">🔥 Trending Cat Reels</h2>
-
 <div class="reels-grid">
 
-<a class="reel-card ad-reel-link"
-href="https://www.instagram.com/share/_qduOFn9J"
-target="_blank"
-rel="noopener noreferrer">
-
-<img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&q=80"
-alt="Orange Cat">
-
-<div class="reel-play"></div>
-
-<div class="reel-overlay">
-<h3>When Dinner Is 1 Minute Late</h3>
-<span class="reel-views">👁 1.4M Views</span>
-</div>
+<a class="reel-card ad-reel-link" href="https://www.instagram.com/share/_qduOFn9J" target="_blank" rel="noopener noreferrer">
+<img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&q=80" alt="Orange Cat">
+<div class="reel-play"></div><div class="reel-overlay"><h3>When Dinner Is 1 Minute Late</h3><span class="reel-views">👁 1.4M Views</span></div>
 </a>
 
-<a class="reel-card ad-reel-link"
-href="https://www.instagram.com/share/_qduOFn9J"
-target="_blank"
-rel="noopener noreferrer">
-
-<img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=600&q=80"
-alt="Cute Kitten">
-
-<div class="reel-play"></div>
-
-<div class="reel-overlay">
-<h3>Kitten Sees Snow For The First Time</h3>
-<span class="reel-views">👁 980K Views</span>
-</div>
+<a class="reel-card ad-reel-link" href="https://www.instagram.com/share/_qduOFn9J" target="_blank" rel="noopener noreferrer">
+<img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=600&q=80" alt="Cute Kitten">
+<div class="reel-play"></div><div class="reel-overlay"><h3>Kitten Sees Snow For The First Time</h3><span class="reel-views">👁 980K Views</span></div>
 </a>
 
-<a class="reel-card ad-reel-link"
-href="https://www.instagram.com/share/_qduOFn9J"
-target="_blank"
-rel="noopener noreferrer">
+<a class="reel-card ad-reel-link" href="https://www.instagram.com/share/_qduOFn9J" target="_blank" rel="noopener noreferrer">
+<img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=600&q=80" alt="Shocked Cat">
+<div class="reel-play"></div><div class="reel-overlay"><h3>Funniest Cat Jumps Gone Wrong</h3><span class="reel-views">👁 3.1M Views</span></div>
+</a>
 
-<img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=600&q=80"
-alt="Shocked Cat">
+<a class="reel-card ad-reel-link" href="https://www.instagram.com/share/_-phu8GDl" target="_blank" rel="noopener noreferrer">
+<img src="https://images.unsplash.com/photo-1495360010541-f48722b34f7d?auto=format&fit=crop&w=600&q=80" alt="Cat Reel">
+<div class="reel-play"></div><div class="reel-overlay"><h3>Funny Cat Reel</h3><span class="reel-views">🐱 Instagram Reel</span></div>
+</a>
 
-<div class="reel-play"></div>
+<a class="reel-card ad-reel-link" href="https://www.instagram.com/share/BAVqar63Lh" target="_blank" rel="noopener noreferrer">
+<img src="https://images.unsplash.com/photo-1511044568932-338cba0ad803?auto=format&fit=crop&w=600&q=80" alt="Cute Cat">
+<div class="reel-play"></div><div class="reel-overlay"><h3>Cute Cat Moments</h3><span class="reel-views">🐱 Instagram Reel</span></div>
+</a>
 
-<div class="reel-overlay">
-<h3>Funniest Cat Jumps Gone Wrong</h3>
-<span class="reel-views">👁 3.1M Views</span>
-</div>
+<a class="reel-card ad-reel-link" href="https://www.instagram.com/share/BAXC511E-o" target="_blank" rel="noopener noreferrer">
+<img src="https://images.unsplash.com/photo-1526336024174-e58f5cdd8e13?auto=format&fit=crop&w=600&q=80" alt="Adorable Cat">
+<div class="reel-play"></div><div class="reel-overlay"><h3>Adorable Cat Video</h3><span class="reel-views">🐱 Instagram Reel</span></div>
 </a>
 
 </div>
+
+<!-- VIDEO UPLOAD AREA -->
+<section class="upload-section" id="upload">
+<h2>📤 Upload Your Cat Video</h2>
+<p>Share your video with the MeowReels community.</p>
+<input id="videoTitle" type="text" maxlength="100" placeholder="Enter video title">
+<input id="videoFile" type="file" accept="video/mp4,video/quicktime,video/webm">
+<button id="uploadButton" onclick="uploadVideo()">Upload Video</button>
+<p id="uploadMessage" class="status-message"></p>
+<p>Visitor uploads need owner approval before appearing publicly. Owner uploads publish automatically.</p>
+</section>
+
+<!-- OWNER LOGIN -->
+<section class="upload-section" id="ownerLoginSection">
+<h2>👑 Owner Login</h2>
+<p>Only the website owner can access the moderation dashboard.</p>
+<input id="ownerEmail" type="email" placeholder="Owner email address">
+<button onclick="sendOwnerLogin()">Send Owner Login Link</button>
+<button onclick="ownerLogout()" id="logoutButton" style="display:none;">Logout</button>
+<p id="ownerMessage" class="status-message"></p>
+</section>
+
+<!-- APPROVED VIDEOS -->
+<section class="upload-section">
+<h2>🎬 Community Videos</h2>
+<p>Videos approved by the owner and videos uploaded by the owner.</p>
+<div id="approvedVideos">Loading videos...</div>
+</section>
+
+<!-- OWNER DASHBOARD -->
+<section class="upload-section" id="ownerDashboard" style="display:none;">
+<h2>🛡️ Owner Dashboard</h2>
+<p>Review visitor submissions. Approve videos to publish them or reject them.</p>
+<div id="pendingVideos">Loading pending videos...</div>
+</section>
 
 </main>
 
@@ -471,40 +207,381 @@ alt="Shocked Cat">
 </footer>
 
 <script>
-
-// YOUR MONETAG DIRECT LINK
+// MONETAG DIRECT LINK
 const MONETAG_LINK = "https://uplcm.com/4/12374934";
 
-// Instagram Reel link
-const INSTAGRAM_LINK = "https://www.instagram.com/share/_qduOFn9J";
+// SUPABASE SETTINGS — REPLACE THESE TWO VALUES
+const SUPABASE_URL = "PASTE_YOUR_SUPABASE_PROJECT_URL_HERE";
+const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_ANON_PUBLIC_KEY_HERE";
 
-// Open Monetag when a reel is clicked.
-// The Instagram destination opens through the anchor itself.
-document.querySelectorAll(".ad-reel-link").forEach(function(link) {
+const OWNER_EMAIL = "ravindukusal.99@gmail.com";
+const BUCKET_NAME = "meow-videos";
 
-link.addEventListener("click", function(event) {
+let db = null;
+let currentUser = null;
+let supabaseReady = false;
 
-const adWindow = window.open(
-MONETAG_LINK,
-"_blank",
-"noopener,noreferrer"
-);
-
-// Instagram link remains the anchor destination.
-// Some browsers may block additional tabs.
+document.querySelectorAll(".ad-reel-link").forEach(link => {
+link.addEventListener("click", () => {
+// Opens the Monetag direct link in a separate tab.
+// Browser popup settings may block additional tabs.
+window.open(MONETAG_LINK, "_blank", "noopener,noreferrer");
 });
-
 });
 
 function unlockClip(topic) {
-const box = document.getElementById("pollResult");
-const text = document.getElementById("pollText");
-
-text.textContent = 'Selected: "' + topic + '" — Tap below to watch!';
-box.classList.add("show");
+document.getElementById("pollText").textContent =
+'Selected: "' + topic + '" — Tap below to watch!';
+document.getElementById("pollResult").classList.add("show");
 }
 
-</script>
+function setUploadMessage(message) {
+document.getElementById("uploadMessage").textContent = message;
+}
 
+function isOwner() {
+return !!currentUser &&
+!!currentUser.email &&
+currentUser.email.toLowerCase() === OWNER_EMAIL.toLowerCase();
+}
+
+async function refreshInterface() {
+document.getElementById("ownerDashboard").style.display =
+isOwner() ? "block" : "none";
+
+document.getElementById("logoutButton").style.display =
+isOwner() ? "inline-block" : "none";
+
+await loadApprovedVideos();
+
+if (isOwner()) {
+await loadPendingVideos();
+}
+}
+
+async function sendOwnerLogin() {
+if (!supabaseReady) {
+document.getElementById("ownerMessage").textContent =
+"Please configure your Supabase URL and anon key first.";
+return;
+}
+
+const email = document.getElementById("ownerEmail")
+.value.trim().toLowerCase();
+
+if (email !== OWNER_EMAIL) {
+document.getElementById("ownerMessage").textContent =
+"This email is not the configured owner email.";
+return;
+}
+
+const { error } = await db.auth.signInWithOtp({
+email: OWNER_EMAIL,
+options: {
+emailRedirectTo: window.location.origin +
+window.location.pathname
+}
+});
+
+document.getElementById("ownerMessage").textContent =
+error ? error.message : "Login link sent. Check your owner email.";
+}
+
+async function ownerLogout() {
+if (!db) return;
+await db.auth.signOut();
+currentUser = null;
+document.getElementById("ownerMessage").textContent = "Logged out.";
+await refreshInterface();
+}
+
+async function ensureSignedIn() {
+if (currentUser) return true;
+
+const { data, error } = await db.auth.signInAnonymously();
+
+if (error) {
+setUploadMessage(
+"Could not start visitor session: " + error.message
+);
+return false;
+}
+
+currentUser = data.user;
+return true;
+}
+
+async function uploadVideo() {
+if (!supabaseReady) {
+setUploadMessage("Supabase is not configured yet.");
+return;
+}
+
+const title = document.getElementById("videoTitle")
+.value.trim();
+
+const file = document.getElementById("videoFile").files[0];
+const button = document.getElementById("uploadButton");
+
+if (!title || !file) {
+setUploadMessage("Please enter a title and select a video.");
+return;
+}
+
+const allowedTypes = [
+"video/mp4",
+"video/quicktime",
+"video/webm"
+];
+
+if (!allowedTypes.includes(file.type)) {
+setUploadMessage("Allowed formats: MP4, MOV and WebM.");
+return;
+}
+
+if (file.size > 50 * 1024 * 1024) {
+setUploadMessage("Maximum video size is 50 MB.");
+return;
+}
+
+button.disabled = true;
+setUploadMessage("Preparing upload...");
+
+try {
+const signedIn = await ensureSignedIn();
+if (!signedIn) return;
+
+const extension = file.name.split(".").pop().toLowerCase();
+const safeName = crypto.randomUUID() + "." + extension;
+const filePath = currentUser.id + "/" + safeName;
+
+setUploadMessage("Uploading video file...");
+
+const { error: storageError } = await db.storage
+.from(BUCKET_NAME)
+.upload(filePath, file, {
+contentType: file.type,
+upsert: false
+});
+
+if (storageError) {
+setUploadMessage("Upload failed: " + storageError.message);
+return;
+}
+
+const { data: publicData } = db.storage
+.from(BUCKET_NAME)
+.getPublicUrl(filePath);
+
+setUploadMessage("Saving video details...");
+
+const { error: insertError } = await db
+.from("videos")
+.insert({
+title: title,
+video_url: publicData.publicUrl,
+storage_path: filePath,
+created_by: currentUser.id
+});
+
+if (insertError) {
+setUploadMessage(
+"Video file uploaded, but saving details failed: " +
+insertError.message
+);
+return;
+}
+
+document.getElementById("videoTitle").value = "";
+document.getElementById("videoFile").value = "";
+
+setUploadMessage(
+isOwner()
+? "Success! Your video is published."
+: "Success! Your video is waiting for owner approval."
+);
+
+await refreshInterface();
+
+} catch (error) {
+setUploadMessage("Error: " + error.message);
+} finally {
+button.disabled = false;
+}
+}
+
+async function loadApprovedVideos() {
+const container = document.getElementById("approvedVideos");
+
+if (!supabaseReady) {
+container.textContent = "Configure Supabase to show community videos.";
+return;
+}
+
+const { data, error } = await db
+.from("videos")
+.select("id,title,video_url,created_at")
+.eq("status", "approved")
+.order("created_at", { ascending: false });
+
+if (error) {
+container.textContent = "Could not load videos: " + error.message;
+return;
+}
+
+container.innerHTML = "";
+
+if (!data || data.length === 0) {
+container.textContent = "No community videos yet. Be the first to upload!";
+return;
+}
+
+data.forEach(video => {
+const card = document.createElement("div");
+card.className = "upload-video-card";
+
+const heading = document.createElement("h3");
+heading.textContent = video.title;
+
+const player = document.createElement("video");
+player.src = video.video_url;
+player.controls = true;
+player.playsInline = true;
+player.preload = "metadata";
+
+card.appendChild(heading);
+card.appendChild(player);
+container.appendChild(card);
+});
+}
+
+async function loadPendingVideos() {
+const container = document.getElementById("pendingVideos");
+
+if (!isOwner()) {
+container.textContent = "Owner login required.";
+return;
+}
+
+const { data, error } = await db
+.from("videos")
+.select("id,title,video_url,created_at")
+.eq("status", "pending")
+.order("created_at", { ascending: false });
+
+if (error) {
+container.textContent = "Could not load pending videos: " + error.message;
+return;
+}
+
+container.innerHTML = "";
+
+if (!data || data.length === 0) {
+container.textContent = "No pending videos. You're all caught up!";
+return;
+}
+
+data.forEach(video => {
+const card = document.createElement("div");
+card.className = "upload-video-card";
+
+const heading = document.createElement("h3");
+heading.textContent = video.title;
+
+const player = document.createElement("video");
+player.src = video.video_url;
+player.controls = true;
+player.playsInline = true;
+player.preload = "metadata";
+
+const actions = document.createElement("div");
+actions.className = "owner-actions";
+
+const approve = document.createElement("button");
+approve.className = "approve";
+approve.textContent = "✓ Approve";
+approve.onclick = () => moderateVideo(video.id, "approved");
+
+const reject = document.createElement("button");
+reject.className = "reject";
+reject.textContent = "✕ Reject";
+reject.onclick = () => moderateVideo(video.id, "rejected");
+
+actions.append(approve, reject);
+card.append(heading, player, actions);
+container.appendChild(card);
+});
+}
+
+async function moderateVideo(id, newStatus) {
+if (!isOwner()) {
+alert("Only the owner can approve or reject videos.");
+return;
+}
+
+const { error } = await db
+.from("videos")
+.update({ status: newStatus })
+.eq("id", id);
+
+if (error) {
+alert("Could not update video: " + error.message);
+return;
+}
+
+await refreshInterface();
+}
+
+async function initializeMeowReels() {
+if (
+SUPABASE_URL.includes("PASTE_") ||
+SUPABASE_ANON_KEY.includes("PASTE_")
+) {
+document.getElementById("approvedVideos").textContent =
+"Supabase setup required. Add your Project URL and anon public key in the HTML code.";
+setUploadMessage("Supabase setup required before uploading.");
+return;
+}
+
+try {
+db = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_ANON_KEY
+);
+supabaseReady = true;
+
+const { data, error } = await db.auth.getSession();
+
+if (error) throw error;
+
+currentUser = data.session ? data.session.user : null;
+
+if (!currentUser) {
+const { data: anonData, error: anonError } =
+await db.auth.signInAnonymously();
+
+if (anonError) {
+throw anonError;
+}
+
+currentUser = anonData.user;
+}
+
+await refreshInterface();
+
+db.auth.onAuthStateChange((_event, session) => {
+currentUser = session ? session.user : null;
+setTimeout(() => refreshInterface(), 0);
+});
+
+} catch (error) {
+document.getElementById("approvedVideos").textContent =
+"Supabase error: " + error.message;
+setUploadMessage("Please check your Supabase settings.");
+}
+}
+
+initializeMeowReels();
+</script>
 </body>
 </html>
